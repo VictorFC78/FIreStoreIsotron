@@ -1,0 +1,23 @@
+package com.example.firestore.data
+
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import jakarta.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object NetworkModule {
+
+    @Singleton
+    @Provides
+    fun  getProviderAuthService() = FirebaseAuth.getInstance()
+
+    @Singleton
+    @Provides
+    fun getProviderDataStore() = FirebaseFirestore.getInstance()
+}
